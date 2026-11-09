@@ -726,6 +726,38 @@ a.link-cell:hover .product-name, .link-cell:hover { text-decoration: underline; 
   white-space: nowrap;
 }
 
+/* Marca del producto: distingue prendas con el mismo nombre (p. ej. dos "Camiseta tela fría"). */
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 100%;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: #fff;
+  background: #111;
+  border-radius: 5px;
+  padding: 0.1rem 0.45rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.brand-badge-none {
+  color: var(--silver);
+  background: transparent;
+  border: 1px dashed #D6D6D6;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
 .price-cell {
   font-family: 'Poppins', system-ui, sans-serif;
   font-weight: 600;

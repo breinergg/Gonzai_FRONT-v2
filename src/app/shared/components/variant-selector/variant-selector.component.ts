@@ -23,6 +23,9 @@ import { CopPipe } from '../../pipes/cop.pipe';
 interface ResultGroup {
   product: ProductResponse;
   variants: ProductVariant[];
+  brand: string | null;
+  /** Otro producto de los resultados tiene el mismo nombre: la marca es lo que los distingue. */
+  sameName: boolean;
 }
 
 const MAX_GROUPS = 8;
@@ -42,7 +45,7 @@ export class VariantSelectorComponent implements OnInit, OnChanges, OnDestroy {
   @Input() selectedId: number | null = null;
   /** Nombre a mostrar si la variante elegida aún no está en el catálogo cargado. */
   @Input() selectedLabel: string | null = null;
-  @Input() placeholder = 'Buscar producto, talla o color…';
+  @Input() placeholder = 'Buscar producto, marca, talla o color…';
   /** En compras se permite elegir variantes sin stock; en ventas se advierte. */
   @Input() allowOutOfStock = true;
   /** Muestra la opción "Crear producto o variante" al final de los resultados. */
@@ -91,9 +94,16 @@ export class VariantSelectorComponent implements OnInit, OnChanges, OnDestroy {
         const text = `${base} ${normalize([v.talla, v.color, v.sku].join(' '))}`;
         return tokens.every(t => text.includes(t));
       });
-      if (variants.length) groups.push({ product, variants });
+      if (variants.length) groups.push({ product, variants, brand: product.marca?.trim() || null, sameName: false });
       if (groups.length >= MAX_GROUPS) break;
     }
+
+    const nameCount = new Map<string, number>();
+    for (const g of groups) {
+      const key = normalize(g.product.nombre).trim();
+      nameCount.set(key, (nameCount.get(key) ?? 0) + 1);
+    }
+    for (const g of groups) g.sameName = (nameCount.get(normalize(g.product.nombre).trim()) ?? 0) > 1;
     return groups;
   });
 
@@ -117,7 +127,9 @@ export class VariantSelectorComponent implements OnInit, OnChanges, OnDestroy {
   get displayValue(): string {
     if (this.open()) return this.term();
     const v = this.selectedVariant();
-    return v?.nombreCompleto ?? this.selectedLabel ?? this.term();
+    if (!v) return this.selectedLabel ?? this.term();
+    const brand = this.products.brandOf(v.productoId);
+    return brand ? `${v.nombreCompleto} · ${brand}` : v.nombreCompleto;
   }
 
   onFocus(): void {
@@ -167,6 +179,11 @@ export class VariantSelectorComponent implements OnInit, OnChanges, OnDestroy {
 
   isUnique(group: ResultGroup): boolean {
     return group.variants.length === 1 && !group.variants[0].talla && !group.variants[0].color;
+  }
+
+  variantTitle(g: ResultGroup, v: ProductVariant): string {
+    return [v.nombreCompleto, g.brand ? `Marca ${g.brand}` : null, v.sku ? `SKU ${v.sku}` : null]
+      .filter(Boolean).join(' · ');
   }
 
   stockClass(v: ProductVariant): string {

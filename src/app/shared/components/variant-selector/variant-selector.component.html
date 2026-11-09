@@ -32,14 +32,18 @@
     <span>No hay productos que coincidan{{ term() ? ' con "' + term() + '"' : '' }}.</span>
   </div>
 
-  <div class="vs-group" *ngFor="let g of results()">
+  <div class="vs-group" *ngFor="let g of results()" [class.vs-group-same]="g.sameName">
     <div class="vs-product" [class.vs-product-pick]="g.variants.length === 1" (mousedown)="pickProduct(g); $event.preventDefault()">
       <div class="product-avatar avatar-sm">{{ g.product.nombre.slice(0, 2).toUpperCase() }}</div>
       <div class="vs-product-info">
-        <span class="vs-product-name">{{ g.product.nombre }}</span>
-        <span class="vs-product-meta">
-          {{ g.product.marca || 'Sin marca' }}
-          <ng-container *ngIf="g.product.categoriaNombre"> · {{ g.product.categoriaNombre }}</ng-container>
+        <span class="vs-product-title">
+          <span class="vs-product-name">{{ g.product.nombre }}</span>
+          <span class="brand-badge" *ngIf="g.brand" [title]="'Marca ' + g.brand">{{ g.brand }}</span>
+          <span class="brand-badge brand-badge-none" *ngIf="!g.brand && g.sameName">Sin marca</span>
+        </span>
+        <span class="vs-product-meta" *ngIf="g.product.categoriaNombre || !isUnique(g)">
+          {{ g.product.categoriaNombre || 'Sin categoría' }}
+          <ng-container *ngIf="!isUnique(g)"> · {{ g.variants.length }} {{ g.variants.length === 1 ? 'variante' : 'variantes' }}</ng-container>
         </span>
       </div>
       <ng-container *ngIf="isUnique(g)">
@@ -56,7 +60,7 @@
         [ngClass]="stockClass(v)"
         [class.vs-disabled]="!allowOutOfStock && v.stockActual <= 0"
         [disabled]="!allowOutOfStock && v.stockActual <= 0"
-        [title]="v.nombreCompleto + (v.sku ? ' · SKU ' + v.sku : '')"
+        [title]="variantTitle(g, v)"
         (mousedown)="pick(v); $event.preventDefault()">
         <span class="vs-variant-name">{{ variantLabel(v) }}</span>
         <span class="vs-variant-meta">{{ v.stockActual }} und · {{ v.precioVenta | cop }}</span>

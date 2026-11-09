@@ -26,7 +26,16 @@ export class ProductService {
     this.catalog().flatMap(p => p.variantes.filter(v => v.activo))
   );
 
+  /** Marca por id de producto, para mostrarla donde solo se tiene la variante. */
+  readonly catalogBrands = computed(() =>
+    new Map(this.catalog().map(p => [p.id, p.marca?.trim() || null]))
+  );
+
   constructor(private http: HttpClient) {}
+
+  brandOf(productoId: number | null | undefined): string | null {
+    return productoId == null ? null : this.catalogBrands().get(productoId) ?? null;
+  }
 
   getAll(soloActivos = false): Observable<ProductResponse[]> {
     return this.http.get<ProductResponse[]>(this.apiUrl, { params: toParams({ soloActivos }) });

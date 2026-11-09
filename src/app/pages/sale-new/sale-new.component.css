@@ -179,12 +179,22 @@ a.btn-back { text-decoration: none; }
   flex: 1;
 }
 
+.cart-prenda-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
 .cart-prenda-cell .product-name {
   display: block;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.cart-prenda-title .brand-badge { max-width: 50%; }
 
 .cart-prenda-meta {
   display: block;
@@ -356,6 +366,7 @@ a.btn-back { text-decoration: none; }
 .receipt-line { display: flex; align-items: baseline; gap: 0.5rem; font-size: 0.78rem; }
 .rl-qty { font-family: 'Poppins', system-ui, sans-serif; font-weight: 700; color: var(--mid-metal); min-width: 26px; }
 .rl-name { flex: 1; color: var(--black-deep); }
+.rl-name .brand-badge { margin-left: 0.3rem; }
 .rl-sub { font-family: 'Poppins', system-ui, sans-serif; font-weight: 600; }
 
 .receipt-footer { flex-wrap: wrap; }

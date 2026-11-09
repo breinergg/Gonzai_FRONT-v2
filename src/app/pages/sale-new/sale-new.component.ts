@@ -188,6 +188,10 @@ export class SaleNewComponent implements OnInit {
     this.cart.push(item);
   }
 
+  brandOf(productoId: number): string | null {
+    return this.productService.brandOf(productoId);
+  }
+
   removeItem(item: CartItem): void {
     this.cart = this.cart.filter(i => i !== item);
   }

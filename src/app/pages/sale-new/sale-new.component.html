@@ -85,7 +85,7 @@
           [fixedDropdown]="true"
           [matchInputWidth]="true"
           constrainWithin=".main-col"
-          placeholder="Escanea o busca: producto, color, talla, SKU…"
+          placeholder="Escanea o busca: producto, marca, color, talla, SKU…"
           (selected)="addVariant($event)">
         </app-variant-selector>
         <span class="form-hint">Las variantes agotadas aparecen deshabilitadas. Si eliges una prenda que ya está en el carrito, se suma una unidad.</span>
@@ -117,7 +117,10 @@
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                     </button>
                     <div class="product-info">
-                      <span class="product-name">{{ item.variant.productoNombre }}</span>
+                      <span class="cart-prenda-title">
+                        <span class="product-name">{{ item.variant.productoNombre }}</span>
+                        <span class="brand-badge" *ngIf="brandOf(item.variant.productoId) as brand" [title]="'Marca ' + brand">{{ brand }}</span>
+                      </span>
                       <span class="product-date cart-prenda-meta">
                         <span class="cart-meta-text">{{ item.variant.nombreCompleto }}</span>
                         <span class="cart-meta-sep"> · </span>
@@ -285,7 +288,7 @@
         </div>
         <div>
           <span class="modal-title">Elegir lote</span>
-          <span class="modal-subtitle">{{ lotItem.variant.nombreCompleto }}</span>
+          <span class="modal-subtitle">{{ lotItem.variant.nombreCompleto }}{{ brandOf(lotItem.variant.productoId) ? ' · ' + brandOf(lotItem.variant.productoId) : '' }}</span>
         </div>
       </div>
       <button class="modal-close" (click)="lotItem = null">
@@ -348,7 +351,10 @@
       <div class="receipt-lines">
         <div class="receipt-line" *ngFor="let d of receipt.detalles">
           <span class="rl-qty">{{ d.cantidad }}×</span>
-          <span class="rl-name">{{ d.varianteNombre }}</span>
+          <span class="rl-name">
+            {{ d.varianteNombre }}
+            <span class="brand-badge" *ngIf="brandOf(d.productoId) as brand">{{ brand }}</span>
+          </span>
           <span class="rl-sub">{{ d.subtotal | cop }}</span>
         </div>
       </div>

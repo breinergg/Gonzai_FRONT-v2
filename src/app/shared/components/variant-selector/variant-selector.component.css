@@ -96,6 +96,13 @@
 
 .vs-product-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 
+.vs-product-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
 .vs-product-name {
   font-size: 0.78rem;
   font-weight: 600;
@@ -103,7 +110,13 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
 }
+
+.vs-product-title .brand-badge { max-width: 45%; }
+
+/* Varios productos con el mismo nombre: la marca pasa a ser el dato principal. */
+.vs-group-same .vs-product-title .brand-badge { font-size: 0.66rem; padding: 0.14rem 0.5rem; }
 
 .vs-product-meta { font-size: 0.62rem; color: var(--silver); }
 
