@@ -138,11 +138,8 @@
           <tr *ngFor="let ln of l.lineas" class="table-row">
             <td>
               <div class="product-info">
-                <div class="lot-prenda-title">
-                  <a class="product-name lot-link" [routerLink]="['/products', ln.productoId]">{{ ln.productoNombre }}</a>
-                  <span class="brand-badge" *ngIf="ln.marca" [title]="'Marca ' + ln.marca">{{ ln.marca }}</span>
-                </div>
-                <span class="product-date">{{ ln.varianteNombre || 'Única' }}</span>
+                <a class="product-name lot-link" [routerLink]="['/products', ln.productoId]">{{ ln.productoNombre }}</a>
+                <span class="product-date">{{ ln.varianteNombre || 'Única' }}{{ ln.marca ? ' - ' + ln.marca : '' }}</span>
               </div>
             </td>
             <td class="td-num price-cell">{{ ln.costoUnitario | cop }}</td>

@@ -61,27 +61,6 @@ a.btn-add { text-decoration: none; }
 }
 
 .lot-lines .product-name { font-size: 0.72rem; }
-/* Si nombre + marca no caben, la marca baja de línea en vez de cortar el nombre. */
-.lot-prenda-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.2rem 0.4rem;
-  min-width: 0;
-}
-.lot-prenda-title .product-name {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.lot-prenda-title .brand-badge {
-  display: inline-block;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 .lot-lines .product-date {
   font-size: 0.6rem;
   white-space: nowrap;
