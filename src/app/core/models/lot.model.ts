@@ -30,6 +30,7 @@ export interface LotLine {
   productoVarianteId: number;
   productoId: number;
   productoNombre: string;
+  marca: string | null;
   varianteNombre: string;
   talla: string | null;
   color: string | null;
